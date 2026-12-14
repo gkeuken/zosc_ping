@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<zosConnectApi xmlns="http://www.ibm.com/zosConnect/2.0/zosConnectApi" packageType="API">
+    <apiSpec name="zcpingApi" basePath="/zcping">
+        <path relativePath="/ping">
+            <method type="POST" zosConnectServiceRef="zcpingService"/>
+        </path>
+        <apiDoc docType="SWAGGER">api-docs/swagger.json</apiDoc>
+    </apiSpec>
+</zosConnectApi>

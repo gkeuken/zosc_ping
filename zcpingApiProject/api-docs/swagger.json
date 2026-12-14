@@ -1,0 +1,83 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "version": "1.0.0",
+    "title": "zcpingApi",
+    "description": "z/OS Connect API for ZCPING CICS connectivity test"
+  },
+  "basePath": "/zcping",
+  "schemes": [
+    "http",
+    "https"
+  ],
+  "consumes": [
+    "application/json"
+  ],
+  "produces": [
+    "application/json"
+  ],
+  "paths": {
+    "/ping": {
+      "post": {
+        "operationId": "pingCics",
+        "summary": "Ping CICS region",
+        "description": "Invokes ZCPING via CICS COMMAREA",
+        "parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "description": "Request body for ping",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/PingRequest"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful ping response",
+            "schema": {
+              "$ref": "#/definitions/PingResponse"
+            }
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "PingRequest": {
+      "type": "object",
+      "properties": {
+        "ping_echo": {
+          "type": "string",
+          "maxLength": 20,
+          "description": "Optional echo message"
+        }
+      }
+    },
+    "PingResponse": {
+      "type": "object",
+      "properties": {
+        "ping_echo": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "ping_applid": {
+          "type": "string",
+          "maxLength": 8
+        },
+        "ping_date": {
+          "type": "string",
+          "maxLength": 10
+        },
+        "ping_time": {
+          "type": "string",
+          "maxLength": 8
+        },
+        "ping_taskn": {
+          "type": "integer"
+        }
+      }
+    }
+  }
+}
